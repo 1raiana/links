@@ -35,6 +35,7 @@ h1 { margin: 0 0 5px; font-size: 23px; font-weight: 700; text-shadow: 0 1px 4px 
 .link { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; min-height: 60px; padding: 12px 19px; border-radius: var(--radius); background: var(--button); color: var(--button-text); text-decoration: none; font-weight: 600; box-shadow: 0 4px 14px #00000012; transition: transform .18s, box-shadow .18s; }
 .link:hover { transform: translateY(-2px); box-shadow: 0 6px 20px #00000030; }
 .link .arrow { justify-self: end; opacity: .7; font-size: 20px; font-weight: 400; }
+.link-icon {  width: 25px;  height: 25px;  object-fit: contain;  filter: brightness(0) invert(1); }
 .research-type { font-size: 11px; color: #7de6e8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
 .research-card p { font-size: 14px; margin: 8px 0; }
 .research-card a { font-size: 14px; font-weight: 600; }
@@ -75,9 +76,10 @@ const config = {
   email: "limaraiana@edu.unirio.br", 
   twitter: "https://twitter.com/1raianalima",
   links: [
-    { title: "ResearchGate", url: "https://www.researchgate.net/profile/Raiana-Lima" },
-    { title: "ORCID", url: "https://orcid.org/0000-0001-5024-9523" },
-    { title: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=Ju6RLQIAAAAJ" },
+    { title: "ResearchGate", icon: "researchgate", url: "https://www.researchgate.net/profile/Raiana-Lima" },
+    { title: "ORCID", icon: "orcid", url: "https://orcid.org/0000-0001-5024-9523" },
+    { title: "Google Scholar", icon: "googlescholar", url: "https://scholar.google.com/citations?hl=en&user=Ju6RLQIAAAAJ" }
+],
     // 
   ],
   research: [
@@ -118,7 +120,7 @@ social(config.email ? 'mailto:'+config.email : '', 'Email', 'email');
 social(config.twitter, 'X / Twitter', 'x');
 for(const item of config.links) {
   const a=makeAnchor(item.url,item.title,'link');
-  const blank=document.createElement('span'); blank.setAttribute('aria-hidden','true');
+  const blank = document.createElement('img'); blank.className = 'link-icon'; blank.src = 'https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/' + item.icon + '.svg'; blank.alt = '';
   const title=document.createElement('span'); title.textContent=item.title;
   const arrow=document.createElement('span'); arrow.className='arrow'; arrow.textContent='↗'; arrow.setAttribute('aria-hidden','true');
   a.append(blank,title,arrow); $('links').append(a);
