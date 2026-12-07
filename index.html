@@ -6,6 +6,13 @@
 <meta name="description" content="MSc Raiana Lima — PhD student in Ecology @ PPGE/UFRJ">
 <title>MSc Raiana Lima | Links</title>
 <style>
+/* ABAS */
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.tabs button { flex: 1; padding: 12px; border: 0; border-radius: 30px; background: #0003; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+.tabs button.active { background: var(--button); }
+[hidden] { display: none !important; }
+.research-card { background: var(--button); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; text-align: left; }
+.research-card a { color: white; }
 /* PERSONALIZAR CORES */
 :root { --text: #fff; --button: #20232f; --button-text: #ffffff; --overlay: 0; --radius: 10px; }
 * { box-sizing: border-box; }
@@ -28,6 +35,9 @@ h1 { margin: 0 0 5px; font-size: 23px; font-weight: 700; text-shadow: 0 1px 4px 
 .link { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; min-height: 60px; padding: 12px 19px; border-radius: var(--radius); background: var(--button); color: var(--button-text); text-decoration: none; font-weight: 600; box-shadow: 0 4px 14px #00000012; transition: transform .18s, box-shadow .18s; }
 .link:hover { transform: translateY(-2px); box-shadow: 0 6px 20px #00000030; }
 .link .arrow { justify-self: end; opacity: .7; font-size: 20px; font-weight: 400; }
+.research-type { font-size: 11px; color: #7de6e8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.research-card p { font-size: 14px; margin: 8px 0; }
+.research-card a { font-size: 14px; font-weight: 600; }
 a:focus-visible { outline: 3px solid #ffc96e; outline-offset: 4px; }
 @media (max-width: 480px) { main { padding-top: 44px; width: calc(100% - 32px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
@@ -42,7 +52,14 @@ a:focus-visible { outline: 3px solid #ffc96e; outline-offset: 4px; }
     <p id="bio" class="bio"></p>
     <nav id="socials" class="socials" aria-label="Social media"></nav>
   </header>
-  <nav id="links" class="links" aria-label="Academic and social links"></nav>
+  <div class="tabs">
+    <button class="active" onclick="showTab('links', this)">Links</button>
+    <button onclick="showTab('research', this)">Research</button>
+</div>
+
+<nav id="links" class="links" aria-label="Academic and social links"></nav>
+
+<section id="research" hidden></section>
   <noscript>Please enable JavaScript to view the links.</noscript>
 </main>
 <script>
@@ -52,7 +69,7 @@ a:focus-visible { outline: 3px solid #ffc96e; outline-offset: 4px; }
 const config = {
   name: "MSc Raiana Lima",
   bio: "PhD Candidate in Ecology @ PPGE/UFRJ\nVisiting PhD Researcher @ Theoretical Ecology Group\nUniversity of Regensburg, Germany",
-  photo: "perfil.jpeg",
+  photo: "perfil2.jpeg",
   background: "fundo.png",
   backgroundPosition: "center center",
   email: "limaraiana@edu.unirio.br", 
@@ -60,8 +77,14 @@ const config = {
   links: [
     { title: "ResearchGate", url: "https://www.researchgate.net/profile/Raiana-Lima" },
     { title: "ORCID", url: "https://orcid.org/0000-0001-5024-9523" },
+    { title: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=Ju6RLQIAAAAJ" },
     // 
-  ]
+  ],
+  research: [
+    { type: "Publication", title: "Widespread estuarine fishes drive long-term spatial beta diversity across a subtropical marine-estuarine gradient", details: "Raiana Lima | Estuarine, Coastal and Shelf Science | 2026", url: "https://doi.org/10.1016/j.ecss.2026.110275", button: "Read publication" },
+    { type: "Publication", title: "Disentangling assembly processes: environmental and biotic filtering jointly drive lagoon fish co-occurrence patterns", details: "Raiana Lima, Francisco Gerson Araújo, Luciano Neves dos Santos | Estuarine, Coastal and Shelf Science | 2025", url: "https://doi.org/10.1016/j.ecss.2025.109528", button: "Read publication" },
+    { type: "Ongoing Research", title: "The ecological architecture of biodiversity in coastal lagoons: from community assembly to network robustness", details: "Federal University of Rio de Janeiro | University of Regensburg", description: "This project investigates the assembly, internal organization and structural vulnerability of ecological communities, integrating joint species distribution models, phylogenetic and functional approaches, and network analysis to understand community structure and robustness to species loss.", url: "", button: "" }
+]
 };
 // 
 const $ = id => document.getElementById(id);
@@ -99,6 +122,47 @@ for(const item of config.links) {
   const title=document.createElement('span'); title.textContent=item.title;
   const arrow=document.createElement('span'); arrow.className='arrow'; arrow.textContent='↗'; arrow.setAttribute('aria-hidden','true');
   a.append(blank,title,arrow); $('links').append(a);
+}
+  // ALTERNAR ABAS
+function showTab(tab, button) {
+    $('links').hidden = tab !== 'links';
+    $('research').hidden = tab !== 'research';
+
+    document.querySelectorAll('.tabs button').forEach(b =>
+        b.classList.toggle('active', b === button)
+    );
+}
+
+// PUBLICAÇÕES
+for (const item of config.research) {
+    const card = document.createElement('article');
+    card.className = 'research-card';
+
+    const type = document.createElement('div');
+    type.className = 'research-type';
+    type.textContent = item.type;
+
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+
+    const details = document.createElement('p');
+    details.textContent = item.details;
+
+    card.append(type, title, details);
+
+    if (item.description) {
+        const description = document.createElement('p');
+        description.textContent = item.description;
+        card.append(description);
+    }
+
+    if (item.url) {
+        const link = makeAnchor(item.url, item.title, '');
+        link.textContent = (item.button || 'Learn more') + ' ↗';
+        card.append(link);
+    }
+
+    $('research').append(card);
 }
 </script>
 </body>
